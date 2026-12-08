@@ -2,9 +2,9 @@ name: Build Typst Projects
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -12,13 +12,13 @@ jobs:
     runs-on: ubuntu-22.04
     outputs:
       should_build: ${{ steps.check_changes.outputs.should_build }}
-    
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4
         with:
-          fetch-depth: 0  # Fetch all history for git log commands
-      
+          fetch-depth: 0 # Fetch all history for git log commands
+
       - name: Check for changes in Typst projects or README
         id: check_changes
         run: |
@@ -30,14 +30,14 @@ jobs:
             # For pushes, compare against the previous commit
             PREVIOUS_COMMIT=$(git rev-parse HEAD^1 || echo "")
           fi
-          
+
           if [ -z "$PREVIOUS_COMMIT" ]; then
             # If this is the first commit, we should build
             echo "should_build=true" >> $GITHUB_OUTPUT
             echo "First commit, building all projects"
             exit 0
           fi
-          
+
           # Check if any .typ or .typst files or README.md has changed
           CHANGED_FILES=$(git diff --name-only $PREVIOUS_COMMIT HEAD)
           TYPST_CHANGES=$(echo "$CHANGED_FILES" | grep -E '\.typ(st)?$' || true)
@@ -57,19 +57,19 @@ jobs:
   build:
     needs: check_changes
     if: needs.check_changes.outputs.should_build == 'true'
-    runs-on: ubuntu-latest
-    
+    runs-on: ubuntu-24.04
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4
         with:
-          fetch-depth: 0  # Fetch all history for git log commands
+          fetch-depth: 0 # Fetch all history for git log commands
 
       - name: Setup Typst
-        uses: typst-community/setup-typst@v3
+        uses: typst-community/setup-typst@f5c90506c7ae74fca20e339034af05c52e0eda92 # ratchet:typst-community/setup-typst@v3
         with:
           typst-version: latest
-          
+
       - name: Find Typst projects with main.typst
         id: find_projects
         run: |
@@ -77,47 +77,12 @@ jobs:
           mkdir -p build
 
       - name: Build PDFs from Typst projects
-        run: |
-          # Create a file to store modification dates
-          touch modification_dates.txt
-          
-          for dir in $TYPST_DIRS; do
-            if [ -f "$dir/main.typst" ]; then
-              main_file="$dir/main.typst"
-            else
-              main_file="$dir/main.typ"
-            fi
-            
-            # Get relative path from repository root
-            rel_dir="${dir#./}"
-            
-            echo "Building $main_file to build/$rel_dir/main.pdf"
-            mkdir -p "build/$rel_dir"
-            
-            # Try to compile, continue if there's an error
-            typst compile "$main_file" "build/$rel_dir/main.pdf" || echo "Failed to build $main_file, continuing..."
-            
-            # If build was successful, get the last modified date based on content changes
-            if [ -f "build/$rel_dir/main.pdf" ]; then
-              # Get the last commit date that modified ANY file in this directory or subdirectories
-              # This captures changes to includes, images, data files, etc.
-              last_modified=$(git log -1 --format="%ad" --date=format:"%Y-%m-%d" -- "$dir")
-              
-              # If git log fails (e.g., directory not yet committed), use file system date
-              if [ -z "$last_modified" ]; then
-                last_modified=$(find "$dir" -type f -printf "%TY-%Tm-%Td\n" | sort -r | head -n1)
-              fi
-              
-              # Store the file path and its last modified date
-              echo "$rel_dir/main.pdf|$last_modified" >> modification_dates.txt
-            fi
-          done
-      
-      - uses: pnpm/action-setup@v4
+        run: "# Create a file to store modification dates\ntouch modification_dates.txt\n\nfor dir in $TYPST_DIRS; do\n  if [ -f \"$dir/main.typst\" ]; then\n    main_file=\"$dir/main.typst\"\n  else\n    main_file=\"$dir/main.typ\"\n  fi\n  \n  # Get relative path from repository root\n  rel_dir=\"${dir#./}\"\n  \n  echo \"Building $main_file to build/$rel_dir/main.pdf\"\n  mkdir -p \"build/$rel_dir\"\n  \n  # Try to compile, continue if there's an error\n  typst compile \"$main_file\" \"build/$rel_dir/main.pdf\" || echo \"Failed to build $main_file, continuing...\"\n  \n  # If build was successful, get the last modified date based on content changes\n  if [ -f \"build/$rel_dir/main.pdf\" ]; then\n    # Get the last commit date that modified ANY file in this directory or subdirectories\n    # This captures changes to includes, images, data files, etc.\n    last_modified=$(git log -1 --format=\"%ad\" --date=format:\"%Y-%m-%d\" -- \"$dir\")\n    \n    # If git log fails (e.g., directory not yet committed), use file system date\n    if [ -z \"$last_modified\" ]; then\n      last_modified=$(find \"$dir\" -type f -printf \"%TY-%Tm-%Td\\n\" | sort -r | head -n1)\n    fi\n    \n    # Store the file path and its last modified date\n    echo \"$rel_dir/main.pdf|$last_modified\" >> modification_dates.txt\n  fi\ndone\n"
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # ratchet:pnpm/action-setup@v4
         with:
-          package_json_file: homepage/package.json
 
-      - uses: actions/setup-node@v4
+          package_json_file: homepage/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # ratchet:actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
@@ -125,28 +90,63 @@ jobs:
 
       - name: Build homepage
         working-directory: homepage
+
         run: |
           pnpm install --frozen-lockfile
-          pnpm build
 
+          pnpm build
       - name: Assemble deploy folder
+
         run: |
           cp -r homepage/dist deploy
           # Copy built PDFs into the deploy folder
           for dir in $TYPST_DIRS; do
             rel_dir="${dir#./}"
+
             if [ -f "build/$rel_dir/main.pdf" ]; then
               mkdir -p "deploy/$rel_dir"
               cp "build/$rel_dir/main.pdf" "deploy/$rel_dir/main.pdf"
             fi
+
           done
           # Copy assets
           cp -r ./assets ./deploy/assets
-
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # ratchet:JamesIves/github-pages-deploy-action@v4
         with:
           folder: deploy
+
           branch: gh-pages
           clean: true
           commit-message: "Deploy homepage to GitHub Pages [skip ci]"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
