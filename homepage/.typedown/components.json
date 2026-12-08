@@ -1,0 +1,272 @@
+{
+  "directory-index": {
+    "source": "typerighter/src/client/theme-default/components/custom/TdDirectoryIndex.vue"
+  },
+  "grid": {
+    "source": "typerighter/src/client/theme-default/components/custom/TdGrid.vue",
+    "props": {
+      "columns": {
+        "schema": {
+          "type": "number"
+        },
+        "description": "Number of equal columns"
+      },
+      "gap": {
+        "schema": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "description": "Gap between cells in rem (default 1)"
+      }
+    }
+  },
+  "grid-cell": {
+    "source": "typerighter/src/client/theme-default/components/custom/TdGridCell.vue",
+    "props": {
+      "colSpan": {
+        "schema": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "description": "Number of grid columns this cell spans"
+      },
+      "rowSpan": {
+        "schema": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "description": "Number of grid rows this cell spans"
+      }
+    }
+  },
+  "toc": {
+    "source": "typerighter/src/client/theme-default/components/custom/TdToc.vue",
+    "props": {
+      "static": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Disable active heading tracking"
+      },
+      "inline": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Render as inline hierarchical list instead of sidebar list"
+      },
+      "scrollable": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Enable scroll-to-active behavior within a constrained container"
+      }
+    }
+  },
+  "deck-set": {
+    "source": "typerighter/src/client/theme-default/components/custom/deck-set/TdDeckSet.vue",
+    "props": {
+      "name": {
+        "schema": {
+          "type": "string"
+        },
+        "description": "Display name shown above the deck set"
+      },
+      "folder": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "Folder to scan for flashcards. Same format as fref() paths"
+      }
+    }
+  },
+  "study": {
+    "source": "typerighter/src/client/theme-default/components/custom/deck-set/TdStudy.vue",
+    "props": {
+      "deckName": {
+        "schema": {
+          "type": "string"
+        },
+        "description": "Deck display name"
+      }
+    }
+  },
+  "flashcard": {
+    "source": "typerighter/src/client/theme-default/components/custom/flashcard/TdFlashcard.vue",
+    "props": {
+      "id": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "HTML id attribute"
+      },
+      "revealed": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Start with the key side showing"
+      },
+      "disabled": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Disable flipping interaction"
+      },
+      "questionLabel": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "Caption shown above the question"
+      },
+      "keyLabel": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "Caption shown above the key"
+      }
+    },
+    "slots": [
+      "key"
+    ],
+    "resource": {
+      "fields": {
+        "question": {
+          "from": "slot",
+          "name": "default"
+        },
+        "answer": {
+          "from": "slot",
+          "name": "key"
+        },
+        "deck": {
+          "from": "prop",
+          "name": "deck"
+        }
+      }
+    }
+  },
+  "glossary-index": {
+    "source": "typerighter/src/client/theme-default/components/custom/glossary/TdGlossaryIndex.vue",
+    "props": {
+      "mode": {
+        "schema": {
+          "oneOf": [
+            {
+              "const": "informative"
+            },
+            {
+              "const": "dense"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "description": "Informative (rows with excerpt/tags/time) or dense (multi-column links)"
+      }
+    }
+  },
+  "glossary-row": {
+    "source": "typerighter/src/client/theme-default/components/custom/glossary/TdGlossaryRow.vue",
+    "props": {
+      "href": {
+        "schema": {
+          "type": "string"
+        },
+        "description": "Resolved link href"
+      },
+      "showTags": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Whether to show tags"
+      }
+    }
+  },
+  "knowledge-graph": {
+    "source": "typerighter/src/client/theme-default/components/custom/knowledge-graph/TdKnowledgeGraph.vue",
+    "props": {
+      "hideExpand": {
+        "schema": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": "Hide the \"Open in overlay\" button when already inside a panel"
+      }
+    }
+  },
+  "pdf-card": {
+    "source": "typerighter/src/client/theme-default/components/custom/pdf-viewer/TdPdfCard.vue",
+    "props": {
+      "src": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "PDF source URL"
+      },
+      "label": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "Display label for the PDF card"
+      }
+    }
+  },
+  "pdf-viewer": {
+    "source": "typerighter/src/client/theme-default/components/custom/pdf-viewer/TdPdfViewer.vue",
+    "props": {
+      "src": {
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": "PDF source URL"
+      }
+    }
+  }
+}
