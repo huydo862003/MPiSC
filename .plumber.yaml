@@ -1,0 +1,9 @@
+extends: plumber:default
+version: "2.0"
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - typst-community/*
+        - JamesIves/*
